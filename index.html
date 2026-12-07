@@ -29,7 +29,6 @@ body{background:var(--bg);color:var(--ink);font:14px/1.45 'Segoe UI',system-ui,s
 button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
 canvas{display:block}
 #app{position:fixed;inset:0;display:flex;flex-direction:column}
-/* ---- фоновые слои ---- */
 #grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 1.2s steps(4) infinite}
@@ -38,7 +37,6 @@ canvas{display:block}
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px)}
 #vig{position:fixed;inset:0;z-index:88;pointer-events:none;
   background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(2,5,3,.55) 100%)}
-/* ---- общие элементы ---- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;
   background:linear-gradient(180deg,var(--surf2),var(--surf));border:1px solid var(--line2);
   clip-path:var(--chamfer);font-family:var(--disp);font-size:13px;letter-spacing:.08em;color:var(--ink);
@@ -60,12 +58,10 @@ canvas{display:block}
 .panel::before,.panel::after{content:'';position:absolute;width:12px;height:12px;pointer-events:none}
 .panel::before{top:-1px;left:-1px;border-top:2px solid var(--grn2);border-left:2px solid var(--grn2)}
 .panel::after{bottom:-1px;right:-1px;border-bottom:2px solid var(--grn2);border-right:2px solid var(--grn2)}
-/* ---- игровое поле ---- */
 #game{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto}
 #stage{position:relative;overflow:hidden;background:#060906}
 #view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 body.aiming #view{cursor:crosshair}
-/* ---- верхняя панель ---- */
 #topbar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(180deg,#121a13,#0c110d);
   border-bottom:1px solid var(--line2);z-index:20;flex-wrap:wrap}
 #topbar .brand{font-family:var(--disp);font-size:15px;letter-spacing:.14em;color:var(--grn);text-shadow:0 0 12px rgba(141,255,87,.4)}
@@ -87,7 +83,6 @@ body.aiming #view{cursor:crosshair}
   background:var(--surf);color:var(--dim);font-family:var(--mono);font-size:12px;transition:all .15s}
 .tbtn:hover{color:var(--grn);border-color:var(--grn2);box-shadow:0 0 8px rgba(141,255,87,.2)}
 .tbtn.warn{color:var(--amb);border-color:#6b5327}
-/* ---- тревога / тосты / координаты ---- */
 #alarm{position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:25;display:none;
   padding:6px 22px;font-family:var(--disp);font-size:13px;letter-spacing:.25em;color:#fff;
   background:linear-gradient(90deg,transparent,rgba(184,50,38,.9) 20%,rgba(255,83,64,.95) 50%,rgba(184,50,38,.9) 80%,transparent);
@@ -103,14 +98,13 @@ body.aiming #view{cursor:crosshair}
   background:rgba(10,15,11,.8);border:1px solid var(--line);padding:4px 10px;pointer-events:none}
 #zoomer{position:absolute;right:10px;bottom:10px;z-index:15;display:flex;flex-direction:column;gap:4px}
 #zoomer .tbtn{width:32px;height:30px;background:rgba(10,15,11,.85)}
-/* ---- правая колонка: журнал и объект ---- */
 #rightcol{position:absolute;top:8px;right:8px;bottom:8px;width:272px;z-index:18;display:flex;flex-direction:column;gap:8px;transition:transform .25s}
 #selPanel{padding:10px 12px;display:none}
 #selPanel .sname{font-family:var(--disp);font-size:12px;letter-spacing:.06em;margin-bottom:4px}
 #selPanel .sname.blue{color:var(--cyn)}#selPanel .sname.red{color:var(--red)}
 #selPanel .shp{height:8px;background:#0a0f0b;border:1px solid var(--line);margin:6px 0;position:relative}
 #selPanel .shp i{position:absolute;inset:0;background:linear-gradient(90deg,var(--grn2),var(--grn));transform-origin:left}
-#selPanel .srow{display:flex;gap:6px;margin-top:8px}
+#selPanel .srow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 #selPanel .sdesc{font-size:11px;color:var(--dim);font-family:var(--mono)}
 #logPanel{flex:1;display:flex;flex-direction:column;min-height:0;padding:8px}
 #logFilters{display:flex;gap:4px;margin-bottom:6px}
@@ -123,17 +117,16 @@ body.aiming #view{cursor:crosshair}
 .entry.eco{border-left-color:var(--grn);color:#c4f5a8}
 .entry.sys{border-left-color:var(--amb);color:#ffd9a3}
 #logList[data-f="boy"] .entry:not(.boy),#logList[data-f="razv"] .entry:not(.razv),#logList[data-f="eco"] .entry:not(.eco){display:none}
-/* ---- нижняя командная палуба ---- */
 #deck{background:linear-gradient(180deg,#101711,#0b100c);border-top:1px solid var(--line2);z-index:20}
-#tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line)}
+#tabs{display:flex;gap:2px;padding:0 10px;border-bottom:1px solid var(--line);overflow-x:auto}
 .tab{padding:8px 16px;font-family:var(--disp);font-size:11px;letter-spacing:.12em;color:var(--faint);
-  border-bottom:2px solid transparent;text-transform:uppercase;transition:all .15s}
+  border-bottom:2px solid transparent;text-transform:uppercase;transition:all .15s;white-space:nowrap}
 .tab:hover{color:var(--dim)}
 .tab.on{color:var(--grn);border-bottom-color:var(--grn);text-shadow:0 0 10px rgba(141,255,87,.4)}
 .tabpanes{padding:8px 10px;min-height:112px}
 .tabpane{display:none}.tabpane.on{display:block}
 #strikeCards,#buildCards{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.card{position:relative;flex:0 0 148px;padding:8px 10px;background:linear-gradient(160deg,var(--surf2),var(--surf));
+.card{position:relative;flex:0 0 146px;padding:8px 10px;background:linear-gradient(160deg,var(--surf2),var(--surf));
   border:1px solid var(--line2);clip-path:var(--chamfer);text-align:left;transition:all .15s;overflow:hidden}
 .card:hover{border-color:var(--grn2);filter:brightness(1.25)}
 .card.on{border-color:var(--grn);box-shadow:0 0 14px rgba(141,255,87,.35) inset,0 0 10px rgba(141,255,87,.25);background:linear-gradient(160deg,#1d2f1c,#14211a)}
@@ -147,6 +140,7 @@ body.aiming #view{cursor:crosshair}
 .card.noafford .ccost{color:var(--red)}
 .card.locked{filter:grayscale(.9) brightness(.6)}
 .card .lockmsg{position:absolute;inset:auto 0 0 0;background:rgba(20,8,6,.9);color:#ff9d92;font:10px var(--mono);text-align:center;padding:2px}
+.card .lockmsg.cap{background:rgba(30,24,6,.92);color:var(--amb)}
 #intelPane,#statsPane{font-family:var(--mono);font-size:12px;color:var(--dim);max-height:120px;overflow-y:auto}
 #statsPane table{border-collapse:collapse;width:100%;max-width:560px}
 #statsPane td,#statsPane th{padding:3px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:11px}
@@ -154,15 +148,13 @@ body.aiming #view{cursor:crosshair}
 #statsPane .vb{color:var(--cyn)}#statsPane .vr{color:var(--red)}
 #intelPane b{color:var(--cyn)}
 #intelPane .irow{margin-bottom:5px}
-/* ---- всплывающая подсказка ---- */
-#tooltip{position:fixed;z-index:70;display:none;width:250px;padding:10px 12px;background:rgba(12,17,13,.97);
+#tooltip{position:fixed;z-index:95;display:none;width:250px;padding:10px 12px;background:rgba(12,17,13,.97);
   border:1px solid var(--line2);border-top:2px solid var(--grn);font-family:var(--mono);font-size:11px;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.6)}
 #tooltip h4{font-family:var(--disp);font-size:12px;color:var(--grn);letter-spacing:.04em;margin-bottom:5px}
 #tooltip .tr{display:flex;justify-content:space-between;color:var(--dim);padding:1px 0}
 #tooltip .tr b{color:var(--ink)}
 #tooltip .fl{color:var(--faint);margin-top:5px;font-size:10px;line-height:1.4}
 #tooltip .ct{color:var(--amb);margin-top:4px;font-size:10px}
-/* ---- меню ---- */
 .screen{position:fixed;inset:0;z-index:40;overflow-y:auto;display:none}
 .screen.on{display:block}
 #menu{background:linear-gradient(160deg,rgba(7,10,7,.82),rgba(9,14,10,.9) 60%,rgba(7,10,7,.94))}
@@ -196,7 +188,6 @@ body.aiming #view{cursor:crosshair}
 #menuFoot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;animation:rise .5s .2s ease-out both}
 #menuFoot .disclaimer{font-family:var(--mono);font-size:10px;color:var(--faint);max-width:520px;line-height:1.5}
 #menuBtns{display:flex;gap:8px;flex-wrap:wrap}
-/* ---- модальные окна ---- */
 .modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(3,6,4,.72);backdrop-filter:blur(3px);padding:16px}
 .modal.on{display:flex}
 .mbox{width:100%;max-width:620px;max-height:86vh;overflow-y:auto;padding:20px 22px;animation:rise .25s ease-out}
@@ -224,7 +215,6 @@ body.aiming #view{cursor:crosshair}
 #mPause .btn{width:100%}
 #mConfirm .mbox{max-width:380px}
 #mConfirm .srow{display:flex;gap:8px;margin-top:14px}
-/* ---- дебрифинг ---- */
 #debrief{background:rgba(4,7,5,.78);z-index:45}
 #debInner{max-width:680px;margin:6vh auto;padding:26px;animation:rise .4s ease-out}
 #debStamp{font-family:var(--disp);font-size:clamp(38px,7vw,64px);letter-spacing:.2em;text-align:center;padding:10px;
@@ -240,7 +230,6 @@ body.aiming #view{cursor:crosshair}
 #debTable .vb{color:var(--cyn)}#debTable .vr{color:var(--red)}
 #debTable .best{font-weight:700;text-shadow:0 0 8px currentColor}
 #debBtns{display:flex;gap:10px;justify-content:center}
-/* ---- адаптив ---- */
 #journalToggle{display:none}
 @media(max-width:980px){
   #menuGrid{grid-template-columns:1fr}
@@ -261,6 +250,7 @@ body.aiming #view{cursor:crosshair}
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-recon" viewBox="0 0 24 24"><path d="M12 3v18M4 10h16M9 19l3-3 3 3" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
 <symbol id="i-strike" viewBox="0 0 24 24"><path d="M12 2 L15 12 L22 16 L15 15 L14 21 L12 19 L10 21 L9 15 L2 16 L9 12 Z" fill="currentColor"/></symbol>
+<symbol id="i-decoy" viewBox="0 0 24 24"><path d="M12 5 L14.5 12 L12 19 L9.5 12 Z" fill="currentColor"/><path d="M5.5 8 Q3.5 12 5.5 16 M18.5 8 Q20.5 12 18.5 16" stroke="currentColor" fill="none" stroke-width="1.3" opacity=".65"/><path d="M2.5 6 Q0 12 2.5 18 M21.5 6 Q24 12 21.5 18" stroke="currentColor" fill="none" stroke-width="1" opacity=".35"/></symbol>
 <symbol id="i-cruise" viewBox="0 0 24 24"><path d="M12 2 L14 8 L14 16 L18 20 L14 19 L12 22 L10 19 L6 20 L10 16 L10 8 Z" fill="currentColor"/></symbol>
 <symbol id="i-ball" viewBox="0 0 24 24"><path d="M12 1 L15 7 L15 17 L12 23 L9 17 L9 7 Z" fill="currentColor"/><path d="M5 21 Q12 14 19 21" stroke="currentColor" fill="none" stroke-width="1.2" opacity=".5"/></symbol>
 <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" fill="none" stroke-width="1.4"/><path d="M12 12 L19 6 M12 12v-9" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
@@ -306,6 +296,7 @@ body.aiming #view{cursor:crosshair}
           <div class="sdesc" id="selDesc" style="margin-top:4px"></div>
           <div class="srow">
             <button class="btn sm" id="repairBtn">Ремонт</button>
+            <button class="btn sm" id="moveBtn">Передислокация</button>
             <button class="btn sm danger" id="demolishBtn">Снести</button>
           </div>
         </div>
@@ -321,7 +312,7 @@ body.aiming #view{cursor:crosshair}
     </div>
     <div id="deck">
       <div id="tabs">
-        <button class="tab on" data-tab="strikes">Удары · 1–4</button>
+        <button class="tab on" data-tab="strikes">Удары · 1–5</button>
         <button class="tab" data-tab="build">Строительство</button>
         <button class="tab" data-tab="intel">Разведсводка</button>
         <button class="tab" data-tab="stats">Статистика</button>
@@ -364,7 +355,7 @@ body.aiming #view{cursor:crosshair}
           <button class="btn ghost" id="menuHelp">Справка</button>
           <button class="btn ghost" id="menuDeploy">Публикация</button>
         </div>
-        <div class="disclaimer">Учебная симуляция. Сектор, стороны, посёлки и наименования техники вымышлены; гражданские объекты не участвуют в симуляции и не могут быть целью. Масштаб условный, время сжато. Сборка 1.0</div>
+        <div class="disclaimer">Учебная симуляция. Сектор, стороны, посёлки и наименования техники вымышлены; гражданские объекты не участвуют в симуляции и не могут быть целью. Масштаб условный, время сжато. Сборка 1.1</div>
       </div>
     </div>
   </div>
@@ -394,35 +385,38 @@ body.aiming #view{cursor:crosshair}
 
   <div class="modal" id="mHelp"><div class="mbox panel">
     <h2>СПРАВКА КОМАНДИРА <button class="mclose" data-close>✕</button></h2>
-    <p><b>Цель:</b> уничтожить командный пункт (КП) противника — или нанести больше урона к концу таймера. Снабжение ⬢ капает каждую секунду; склады дают +3/с. Всё, что вы запускаете и строите, стоит снабжения.</p>
-    <p><b>Разведка:</b> объекты противника скрыты туманом войны, пока не попадут в зону вашей РЛС или разведБПЛА. Без разведки бот и вы стреляете вслепую. Пуски разрешены в любую точку карты.</p>
-    <p><b>Оборона:</b> ЗРК автоматически перехватывает видимые воздушные цели в своей зоне (вероятность за пуск указана ниже, перезарядка 2.4 с). РЭБ подавляет только БПЛА — аппарат теряет управление и падает. Аэродром обеспечивает пуски БПЛА, ракетный комплекс — ракет: уничтожьте их противнику, чтобы лишить его класса оружия.</p>
-    <table class="helptable"><tr><th>Аппарат</th><th>Цена</th><th>Урон/радиус</th><th>Перехват ЗРК</th><th>РЭБ</th></tr>
-      <tr><td>БПЛА «Стриж» (разведка)</td><td>40</td><td>—</td><td>85%</td><td>да</td></tr>
-      <tr><td>БПЛА «Гриф» (ударный)</td><td>70</td><td>75 / 55</td><td>80%</td><td>да</td></tr>
-      <tr><td>КР «Шквал»</td><td>130</td><td>150 / 60</td><td>50%</td><td>нет</td></tr>
-      <tr><td>БР «Копьё»</td><td>240</td><td>300 / 85</td><td>15%</td><td>нет</td></tr></table>
+    <p><b>Цель:</b> уничтожить командный пункт (КП) противника — или нанести больше урона к концу таймера. Снабжение ⬢ капает каждую секунду; склады дают +3/с.</p>
+    <p><b>Прорыв ПВО:</b> у каждого ЗРК <b>боекомплект 6 ракет</b>, дозарядка — 1 ракета каждые 6 с. Точки над пусковой показывают остаток БК (видны и у вражеских ЗРК в зоне разведки!). Пустой БК — окно для удара. Запускайте <b>приманки «Мираж»</b> ahead ударной волны: они быстрее и заставляют ЗРК тратить ракеты на ложные цели.</p>
+    <p><b>Рои:</b> одновременно в небе — разведБПЛА до 2, ударных до 3, приманок до 5, КР до 4, БР до 2. Перезарядки короткие: стройте рои, а не одиночные пуски.</p>
+    <p><b>Разведка:</b> объекты противника скрыты туманом войны, пока не попадут в зону вашей РЛС или разведБПЛА. Пуски разрешены в любую точку карты.</p>
+    <p><b>Оборона:</b> ЗРК автоматически перехватывает видимые цели в зоне 175 (цикл 2.4 с, шанс ниже). РЭБ подавляет любые БПЛА, включая приманки. Аэродром обеспечивает пуски БПЛА, ракетный комплекс — ракет. <b>ЗРК мобилен:</b> выделите его и нажмите «Передислокация» (20 ⬢, развёртывание 5 с — в это время он беззащитен и не стреляет).</p>
+    <table class="helptable"><tr><th>Аппарат</th><th>Цена</th><th>Урон/радиус</th><th>Перехват</th><th>Рой</th></tr>
+      <tr><td>БПЛА «Стриж» (разведка)</td><td>35</td><td>—</td><td>80%</td><td>2</td></tr>
+      <tr><td>БПЛА «Гриф» (ударный)</td><td>60</td><td>75 / 55</td><td>80%</td><td>3</td></tr>
+      <tr><td>БПЛА «Мираж» (приманка)</td><td>25</td><td>8 / 18</td><td>80%</td><td>5</td></tr>
+      <tr><td>КР «Шквал»</td><td>130</td><td>150 / 60</td><td>45%</td><td>4</td></tr>
+      <tr><td>БР «Копьё»</td><td>240</td><td>300 / 85</td><td>12%</td><td>2</td></tr></table>
     <table class="helptable"><tr><th>Объект</th><th>Цена</th><th>Прочность</th><th>Эффект</th></tr>
       <tr><td>РЛС</td><td>100</td><td>180</td><td>обзор 270</td></tr>
-      <tr><td>ЗРК «Заслон»</td><td>140</td><td>240</td><td>зона 175</td></tr>
-      <tr><td>Станция РЭБ</td><td>120</td><td>200</td><td>подавление 150</td></tr>
+      <tr><td>ЗРК «Заслон»</td><td>140</td><td>240</td><td>зона 175 • БК 6 • мобильный</td></tr>
+      <tr><td>Станция РЭБ</td><td>120</td><td>200</td><td>подавление БПЛА 150</td></tr>
       <tr><td>Склад</td><td>110</td><td>170</td><td>+3 ⬢/с</td></tr>
       <tr><td>Аэродром</td><td>150</td><td>320</td><td>пуски БПЛА</td></tr>
       <tr><td>Ракетный комплекс</td><td>180</td><td>360</td><td>пуски ракет</td></tr></table>
-    <p><b>Горячие клавиши:</b> 1–4 — выбор удара, Q W E R T Y — строительство, ЛКМ — пуск/выбор, ПКМ или Esc — отмена, перетаскивание — панорама, колесо — зум, Пробел — пауза, M — звук.</p>
-    <p style="color:var(--faint)">Условный масштаб: 1 ед ≈ 40 м, время сжато. Ремонт стоит 30% от недостающей прочности, снос возвращает 35% цены. Лимит — 14 объектов и 24 аппарата на сторону.</p>
+    <p><b>Горячие клавиши:</b> 1–5 — выбор удара, Q W E R T Y — строительство, ЛКМ — пуск/выбор, ПКМ или Esc — отмена, перетаскивание — панорама, колесо — зум, Пробел — пауза, M — звук.</p>
+    <p style="color:var(--faint)">Условный масштаб: 1 ед ≈ 40 м, время сжато. Ремонт — 30% от недостающей прочности, снос возвращает 35% цены. Урон по зданиям показывается всплывающими цифрами.</p>
   </div></div>
 
   <div class="modal" id="mDeploy"><div class="mbox panel">
     <h2>КАК ОПУБЛИКОВАТЬ ИГРУ <button class="mclose" data-close>✕</button></h2>
     <p>Игра — один файл <code>index.html</code>. Публикация бесплатная, через GitHub Pages:</p>
     <ol>
-      <li>Зарегистрируйся на <b>github.com</b> → <b>New repository</b> → имя, например <code>rubezh</code> → <b>Public</b> → <b>Create</b>.</li>
-      <li><b>Add file → Upload files</b> → перетащи <code>index.html</code> → <b>Commit changes</b>.</li>
+      <li>В репозитории: <b>Add file → Upload files</b> → перетащи <code>index.html</code> → <b>Commit changes</b>.</li>
       <li><b>Settings → Pages</b> → Source: <b>Deploy from a branch</b> → Branch: <b>main</b>, папка <b>/(root)</b> → <b>Save</b>.</li>
-      <li>Через 1–2 минуты там же появится ссылка вида <code>https://ИМЯ.github.io/rubezh/</code> — кидай друзьям, работает и на телефоне.</li>
+      <li>Через 1–2 минуты появится ссылка. Если репозиторий называется <code>НИК.github.io</code> — сайт будет прямо на <code>https://НИК.github.io/</code>.</li>
+      <li>Кидай ссылку друзьям — работает и на телефоне.</li>
       <li>Обновление: загрузи новую версию файла тем же способом — сайт обновится сам.</li>
-      <li>Свой домен (по желанию): купи домен у регистратора, впиши его в <b>Settings → Pages → Custom domain</b>, у регистратора добавь A-записи на <code>185.199.108.153 / 109.153 / 110.153 / 111.153</code> и CNAME <code>www → ИМЯ.github.io</code>, затем включи <b>Enforce HTTPS</b>.</li>
+      <li>Свой домен: <b>Settings → Pages → Custom domain</b>, у регистратора A-записи <code>185.199.108.153 / 109.153 / 110.153 / 111.153</code> и CNAME <code>www → НИК.github.io</code>, затем <b>Enforce HTTPS</b>.</li>
     </ol>
   </div></div>
 
@@ -449,7 +443,7 @@ body.aiming #view{cursor:crosshair}
 
 <script>
 'use strict';
-/* ================= 1. УТИЛИТЫ И КОНСТАНТЫ ================= */
+/* ================= 1. УТИЛИТЫ ================= */
 const W=1600,H=900,STEP=1/60,FW=800,FH=450;
 const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t;
@@ -466,11 +460,11 @@ let uid=1;
 /* ================= 2. СОСТОЯНИЕ ================= */
 const S={screen:'menu',paused:false,over:false,speed:1,mode:'classic',diff:'norm',theme:'day',quality:'med',
   fog:true,shake:true,volS:.8,volM:.5,sound:true,seed:0,t:0,left:0};
-let M=null; // текущий матч
+let M=null;
 const cam={x:W/2,y:H/2,z:1};
 let cw=0,ch=0,dpr=1,base=1,scl=1,ox=0,oy=0;
 
-/* ================= 3. ЗВУК (WebAudio-синтез) ================= */
+/* ================= 3. ЗВУК ================= */
 const AU={ctx:null,ok:false,master:null,sg:null,mg:null,buzz:null,buzzG:null,
 init(){ if(this.ctx)return; try{
   const C=window.AudioContext||window.webkitAudioContext; this.ctx=new C();
@@ -523,31 +517,34 @@ end(win){ if(!this.ok)return; const ns=win?[392,523,659,784]:[330,262,208,165];
 /* ================= 4. СПРАВОЧНИКИ ================= */
 const BDEF={
  hq:{name:'Командный пункт',icon:'i-hq',hp:1500,r:34,vision:190,cost:0,bt:0,desc:'Центр управления. Уничтожение = поражение.'},
- air:{name:'Аэродром БПЛА',icon:'i-air',hp:320,r:30,vision:110,cost:150,bt:12,desc:'Обеспечивает пуски развед- и ударных БПЛА.'},
+ air:{name:'Аэродром БПЛА',icon:'i-air',hp:320,r:30,vision:110,cost:150,bt:12,desc:'Обеспечивает пуски развед-, ударных БПЛА и приманок.'},
  silo:{name:'Ракетный комплекс',icon:'i-silo',hp:360,r:30,vision:110,cost:180,bt:14,desc:'Пусковые КР «Шквал» и БР «Копьё».'},
  radar:{name:'РЛС обнаружения',icon:'i-radar',hp:180,r:22,vision:270,cost:100,bt:8,desc:'Постоянный обзор в радиусе 270 ед.'},
- sam:{name:'ЗРК «Заслон»',icon:'i-sam',hp:240,r:24,vision:150,cost:140,bt:10,range:175,desc:'Автоперехват видимых целей, зона 175 ед, цикл 2.4 с.'},
- ew:{name:'Станция РЭБ',icon:'i-ew',hp:200,r:22,vision:100,cost:120,bt:9,range:150,desc:'Подавляет БПЛА противника в радиусе 150 ед.'},
+ sam:{name:'ЗРК «Заслон»',icon:'i-sam',hp:240,r:24,vision:150,cost:140,bt:10,range:175,ammo:6,reload:6,desc:'Автоперехват, зона 175. БК 6 ракет, +1 каждые 6 с. Мобилен: передислокация 20 ⬢.'},
+ ew:{name:'Станция РЭБ',icon:'i-ew',hp:200,r:22,vision:100,cost:120,bt:9,range:150,desc:'Подавляет БПЛА противника (и приманки) в радиусе 150.'},
  depot:{name:'Склад снабжения',icon:'i-depot',hp:170,r:26,vision:90,cost:110,bt:8,desc:'+3 снабжения в секунду.'}};
 const UDEF={
- recon:{name:'БПЛА «Стриж»',icon:'i-recon',cls:'drone',cost:40,cd:6,spd:95,hp:22,dmg:0,rad:0,vision:150,loiter:9,req:'air',turn:2.4,
-  fl:'120 км/ч • потолок 2000 м • барражирование 9 с, затем возврат',ct:'Уязвим: ЗРК (85%), РЭБ',sub:'разведка • обзор 150'},
- strike:{name:'БПЛА «Гриф»',icon:'i-strike',cls:'drone',cost:70,cd:9,spd:72,hp:30,dmg:75,rad:55,vision:70,req:'air',turn:1.5,
-  fl:'185 км/ч • БЧ 50 кг • пикирование на цель',ct:'Уязвим: ЗРК (80%), РЭБ',sub:'урон 75 • радиус 55'},
- cruise:{name:'КР «Шквал»',icon:'i-cruise',cls:'missile',cost:130,cd:12,spd:250,hp:40,dmg:150,rad:60,vision:80,req:'silo',turn:0,
-  fl:'900 км/ч • БЧ 150 кг • малая высота, огибание рельефа',ct:'Уязвим: ЗРК (50%)',sub:'урон 150 • радиус 60'},
- ball:{name:'БР «Копьё»',icon:'i-ball',cls:'ball',cost:240,cd:24,spd:0,hp:60,dmg:300,rad:85,scatter:26,flight:7,vision:60,req:'silo',turn:0,
-  fl:'до 2100 м/с • БЧ 300 кг • апогей ~120 км • КВО ±26 ед',ct:'Перехват крайне сложен (15%)',sub:'урон 300 • радиус 85'}};
-const SAMCH={drone:.82,missile:.5,ball:.15};
+ recon:{name:'БПЛА «Стриж»',icon:'i-recon',cls:'drone',cost:35,cd:5,spd:95,hp:22,dmg:0,rad:0,vision:150,loiter:9,req:'air',turn:2.4,
+  fl:'120 км/ч • потолок 2000 м • барражирование 9 с, затем возврат',ct:'Уязвим: ЗРК (80%), РЭБ',sub:'разведка • обзор 150'},
+ strike:{name:'БПЛА «Гриф»',icon:'i-strike',cls:'drone',cost:60,cd:4,spd:72,hp:30,dmg:75,rad:55,vision:70,req:'air',turn:1.5,
+  fl:'185 км/ч • БЧ 50 кг • терминальное пикирование с неконтактным взрывателем',ct:'Уязвим: ЗРК (80%), РЭБ',sub:'урон 75 • радиус 55'},
+ decoy:{name:'Приманка «Мираж»',icon:'i-decoy',cls:'drone',cost:25,cd:2.5,spd:110,hp:14,dmg:8,rad:18,vision:40,loiter:12,req:'air',turn:2.8,
+  fl:'160 км/ч • имитатор ЭПР самолёта • барражирует 12 с, отвлекая ЗРК на себя',ct:'Ложная цель: ЗРК тратит на неё ракету (80%)',sub:'ложная цель • расход БК'},
+ cruise:{name:'КР «Шквал»',icon:'i-cruise',cls:'missile',cost:130,cd:10,spd:250,hp:40,dmg:150,rad:60,vision:80,req:'silo',turn:0,
+  fl:'900 км/ч • БЧ 150 кг • малая высота, огибание рельефа',ct:'Уязвим: ЗРК (45%)',sub:'урон 150 • радиус 60'},
+ ball:{name:'БР «Копьё»',icon:'i-ball',cls:'ball',cost:240,cd:22,spd:0,hp:60,dmg:300,rad:85,scatter:26,flight:7,vision:60,req:'silo',turn:0,
+  fl:'до 2100 м/с • БЧ 300 кг • апогей ~120 км • КВО ±26 ед',ct:'Перехват крайне сложен (12%)',sub:'урон 300 • радиус 85'}};
+const CAPS={recon:2,strike:3,decoy:5,cruise:4,ball:2};
+const SAMCH={drone:.8,missile:.45,ball:.12};
 const MODES={
- classic:{name:'Уничтожение КП',time:0,inc:1,hq:1500,start:260,desc:'Классическое противоборство без ограничения времени.',obj:'Уничтожьте <b>командный пункт</b> противника. Разведка, экономика, ПВО — всё имеет значение.'},
+ classic:{name:'Уничтожение КП',time:0,inc:1,hq:1500,start:260,desc:'Классическое противоборство без ограничения времени.',obj:'Уничтожьте <b>командный пункт</b> противника. Разведка, рои приманок, экономика — всё имеет значение.'},
  attrition:{name:'Истощение',time:480,inc:1,hq:1500,start:260,desc:'8 минут. Побеждает нанесший больше урона.',obj:'За <b>8 минут</b> нанесите противнику больше суммарного урона (урон + 60 за каждый уничтоженный объект).'},
  blitz:{name:'Блиц',time:300,inc:1.9,hq:900,start:420,desc:'5 минут, снабжение ×1.9, ослабленные КП.',obj:'<b>5 минут</b>, ускоренная экономика, КП ослаблены до 900. Уничтожьте КП или лидируйте по урону к таймеру.'},
- training:{name:'Полигон',time:0,inc:1,hq:1500,start:400,desc:'Противник пассивен: стройте и отрабатывайте пуски.',obj:'Противник <b>не атакует</b> — только строит оборону. Отработайте связки разведка → удар и прорыв ПВО.'}};
+ training:{name:'Полигон',time:0,inc:1,hq:1500,start:400,desc:'Противник пассивен: стройте и отрабатывайте пуски.',obj:'Противник <b>не атакует</b> — только строит оборону. Отработайте прорыв ПВО: приманки «Мираж» → ударная волна.'}};
 const DIFFS={
  easy:{name:'Призывник',tick:2.3,inc:.85,scatter:75,depots:1,sam:1,aggr:.5,desc:'ИИ медлителен и неточен, экономика ×0.85. Для первого знакомства.'},
- norm:{name:'Ветеран',tick:1.4,inc:1,scatter:32,depots:2,sam:2,aggr:.75,desc:'Равная экономика, разумная разведка и состав ударов. Честный бой.'},
- hard:{name:'Генштаб',tick:.95,inc:1.18,scatter:12,depots:3,sam:3,aggr:1,desc:'Экономика ×1.18, залпы КР+БР, реакция на ваш состав сил. Для опытных.'}};
+ norm:{name:'Ветеран',tick:1.4,inc:1,scatter:32,depots:2,sam:2,aggr:.75,desc:'Равная экономика, разведка, приманки перед ракетами. Честный бой.'},
+ hard:{name:'Генштаб',tick:.95,inc:1.18,scatter:12,depots:3,sam:3,aggr:1,desc:'Экономика ×1.18, залпы приманка+КР+БР, реакция на ваш состав сил. Для опытных.'}};
 const THEMES={
  day:{name:'День',base:'#7d7f5c',fields:['#8b8a62','#77805a','#96906b','#6f7a55','#a09a72'],forest:'#3f5233',forest2:'#33452a',
   water:'#4f6d7a',bank:'#8f9273',road:'#6b675c',town:'#8d9089',town2:'#6e716c',ink:'rgba(22,28,20,.6)',grid:'rgba(15,20,14,.15)',
@@ -561,7 +558,7 @@ const THEMES={
 const TOWN_NAMES=['Ольховка','Заречье','Каменный Брод','Сосновка','Гряда','Переправа'];
 const GRID_L='АБВГДЕЖИКЛМНОП';
 
-/* ================= 5. ГЕНЕРАЦИЯ КАРТЫ ================= */
+/* ================= 5. КАРТА ================= */
 const terrain=document.createElement('canvas');terrain.width=W;terrain.height=H;const tctx=terrain.getContext('2d');
 const decals=document.createElement('canvas');decals.width=W;decals.height=H;const dctx=decals.getContext('2d');
 const fogc=document.createElement('canvas');fogc.width=FW;fogc.height=FH;const fctx=fogc.getContext('2d');
@@ -624,14 +621,14 @@ function drawPreview(){ const p=$('preview'),pc=p.getContext('2d');
  pc.clearRect(0,0,p.width,p.height); pc.drawImage(terrain,0,0,p.width,p.height);
  $('seedLbl').textContent='карта №'+S.seed; }
 
-/* ================= 6. МАТЧ: СОЗДАНИЕ И РАЗМЕЩЕНИЕ ================= */
+/* ================= 6. МАТЧ ================= */
 function newMatch(){
  const mode=MODES[S.mode]; rng=mulberry(S.seed^0x9e37);
  M={buildings:[],units:[],ints:[],parts:[],cds:{blue:{},red:{}},
   side:{blue:{supply:mode.start,stats:mkStats()},red:{supply:mode.start,stats:mkStats()}},
   shake:0,shx:0,shy:0,alarm:0,alarmCd:0,sel:null,target:null,hover:null,botT:2,
   botKnown:new Set(),playerKnown:new Set(),dronePress:[],missilePress:[],intelSupply:null,
-  pingT:5.7,lastLaunchT:{blue:{},red:{}}};
+  pingT:5.7};
  Object.keys(UDEF).forEach(k=>{M.cds.blue[k]=0;M.cds.red[k]=0;});
  S.t=0; S.left=mode.time; S.over=false; S.paused=false; S.speed=defSpeed;
  dctx.clearRect(0,0,W,H);
@@ -642,33 +639,34 @@ function newMatch(){
  cam.x=W/2;cam.y=H/2;cam.z=1;
  $('logList').innerHTML=''; $('rightcol').classList.remove('open');
  log('sys','Операция начата. Режим: '+mode.name+'. Противник: '+DIFFS[S.diff].name+'.');
- log('razv','Данных о силах противника нет. Запустите БПЛА «Стриж» [1] для разведки.');
- log('eco','Снабжение поступает автоматически. Склады увеличивают доход.');
- setTab('strikes'); updateHUD();
+ log('razv','Данных о силах противника нет. Запустите БПЛА «Стриж» [1].');
+ log('eco','Совет: у ЗРК всего 6 ракет. Приманки «Мираж» [3] выжигают боекомплект.');
+ setTab('strikes'); setTarget(null); updateHUD();
 }
 function mkStats(){return{dmg:0,kills:0,launches:0,intercepts:0,jams:0,built:0,lost:0,unitsLost:0,earned:0}}
 function addBuilding(side,type,x,y,instant){
  const d=BDEF[type];
- const b={id:uid++,side,type,x,y,hp:d.hp,max:d.hp,build:instant?0:d.bt,alive:true,hitT:0,sweep:R(0,6.28),cd:0};
+ const b={id:uid++,side,type,x,y,hp:d.hp,max:d.hp,build:instant?0:d.bt,alive:true,hitT:0,sweep:R(0,6.28),cd:0,
+  ammo:d.ammo||0,rl:0,redeploy:false};
  M.buildings.push(b); if(!instant)M.side[side].stats.built++;
  return b;
 }
 function countType(side,type){return M.buildings.filter(b=>b.alive&&b.side===side&&b.type===type&&b.build<=0).length}
 function aliveType(side,type){return M.buildings.find(b=>b.alive&&b.side===side&&b.type===type&&b.build<=0)}
-function canPlace(side,type,x,y){
+function canPlace(side,type,x,y,exclude){
  if(x<34||x>W-34||y<34||y>H-34)return false;
  const rx=riverX(y);
  if(side==='blue'&&x>rx-46)return false;
  if(side==='red'&&x<rx+46)return false;
  if(Math.abs(x-rx)<40)return false;
  for(const t of towns)if(dist(x,y,t.x,t.y)<t.r+BDEF[type].r)return false;
- for(const b of M.buildings)if(b.alive&&dist(x,y,b.x,b.y)<b.r+BDEF[type].r+16)return false;
+ for(const b of M.buildings)if(b.alive&&b!==exclude&&dist(x,y,b.x,b.y)<b.r+BDEF[type].r+16)return false;
  return true;
 }
 function income(side){ const dep=countType(side,'depot');
  return (6*MODES[S.mode].inc+dep*3)*(side==='red'?DIFFS[S.diff].inc:1); }
 
-/* ================= 7. ВИДИМОСТЬ И РАЗВЕДКА ================= */
+/* ================= 7. ВИДИМОСТЬ ================= */
 function visibleTo(side,x,y){
  for(const b of M.buildings)if(b.alive&&b.side===side&&b.build<=0&&dist(x,y,b.x,b.y)<BDEF[b.type].vision)return true;
  for(const u of M.units)if(u.side===side&&dist(x,y,u.x,u.y)<UDEF[u.key].vision)return true;
@@ -676,11 +674,13 @@ function visibleTo(side,x,y){
 }
 function unitVisible(u){ return u.side==='blue'||!S.fog||visibleTo('blue',u.x,u.y); }
 
-/* ================= 8. ПУСКИ, БОЙ, УРОН ================= */
+/* ================= 8. ПУСКИ И БОЙ ================= */
 function tryLaunch(side,key,tx,ty,silent){
  const d=UDEF[key],sd=M.side[side];
  if(M.cds[side][key]>0){if(!silent)toast('Перезарядка: '+Math.ceil(M.cds[side][key])+' с','err');return false}
  if(sd.supply<d.cost){if(!silent)toast('Недостаточно снабжения (нужно '+d.cost+' ⬢)','err');return false}
+ const cnt=M.units.filter(u=>u.side===side&&u.key===key).length;
+ if(cnt>=CAPS[key]){if(!silent)toast('Рой заполнен: '+CAPS[key]+' шт. уже в небе','err');return false}
  const origins=M.buildings.filter(b=>b.alive&&b.side===side&&b.type===d.req&&b.build<=0);
  if(!origins.length){if(!silent)toast('Нет объекта: '+BDEF[d.req].name,'err');return false}
  if(M.units.filter(u=>u.side===side).length>=24){if(!silent)toast('Лимит аппаратов (24)','err');return false}
@@ -689,7 +689,7 @@ function tryLaunch(side,key,tx,ty,silent){
  if(d.cls==='ball'){tx+=R(-d.scatter,d.scatter);ty+=R(-d.scatter,d.scatter);}
  sd.supply-=d.cost; M.cds[side][key]=d.cd; sd.stats.launches++;
  const u={id:uid++,side,key,cls:d.cls,x:org.x,y:org.y,ox:org.x,oy:org.y,tx,ty,
-  h:Math.atan2(ty-org.y,tx-org.x),spd:d.spd,alt:0,t:0,phase:'fly',lt:0,jam:0,det:false,dead:false,emit:0,wob:R(0,6.28),ang:0};
+  h:Math.atan2(ty-org.y,tx-org.x),spd:d.spd,alt:0,t:0,phase:'fly',lt:0,jam:0,det:false,dead:false,emit:0,wob:R(0,6.28),ang:0,term:false,pd:undefined};
  M.units.push(u);
  if(side==='blue'){ if(d.cls==='drone')M.dronePress.push(S.t); else M.missilePress.push(S.t);
   log('boy','Пуск: '+d.name+' → КВ '+coordStr(tx,ty)); }
@@ -718,9 +718,12 @@ function boom(x,y,dmg,rad,side){
 function hit(b,amt,attacker){
  b.hp-=amt; b.hitT=.3;
  if(attacker&&attacker!==b.side)M.side[attacker].stats.dmg+=amt;
+ if(amt>=1)M.parts.push({t:0,life:.9,x:b.x+R(-8,8),y:b.y-b.r-16,vx:0,vy:-30,type:'text',
+  str:'-'+Math.round(amt),col:b.side==='blue'?'255,110,90':'141,255,87'});
  if(b.hp<=0){ b.hp=0; b.alive=false;
   if(attacker&&attacker!==b.side)M.side[attacker].stats.kills++;
   M.side[b.side].stats.lost++;
+  M.parts.push({t:0,life:1.4,x:b.x,y:b.y-b.r-30,vx:0,vy:-22,type:'text',str:'✕ УНИЧТОЖЕН',col:'255,180,84'});
   const q=S.quality==='low'?.6:1;
   for(let i=0;i<20*q;i++)M.parts.push({t:0,life:R(1.5,3.2),x:b.x+R(-14,14),y:b.y+R(-14,14),vx:R(-10,10),vy:R(-30,-10),r:R(7,14),gr:R(12,22),type:'smoke',col:'110,106,98',a:.5});
   M.parts.push({t:0,life:.5,x:b.x,y:b.y,r:10,gr:160,type:'ring',col:'255,180,120',a:.9});
@@ -761,18 +764,20 @@ function sim(dt){
  for(const b of M.buildings){ if(!b.alive)continue;
   b.hitT=Math.max(0,b.hitT-dt);
   if(b.build>0){ b.build-=dt;
-   if(b.build<=0){b.build=0; if(b.side==='blue'){log('eco','Введено в строй: '+BDEF[b.type].name);AU.click();}}}
-  if(b.type==='sam'&&b.build<=0){ b.cd=Math.max(0,b.cd-dt);
-   if(b.cd<=0){ let tgt=null,bd=1e9;
+   if(b.build<=0){b.build=0;
+    if(b.side==='blue'){log('eco',b.redeploy?'ЗРК развёрнут на новой позиции':'Введено в строй: '+BDEF[b.type].name);AU.click();}
+    b.redeploy=false; } }
+  if(b.type==='sam'&&b.build<=0){
+   b.cd=Math.max(0,b.cd-dt);
+   if(b.ammo<BDEF.sam.ammo){ b.rl+=dt; if(b.rl>=BDEF.sam.reload){b.rl=0;b.ammo++;} }
+   if(b.cd<=0&&b.ammo>0){ let tgt=null,bd=1e9;
     for(const u of M.units){ if(u.side===b.side||u.dead)continue;
      const dd=dist(b.x,b.y,u.x,u.y);
      if(dd<BDEF.sam.range&&dd<bd&&visibleTo(b.side,u.x,u.y)){bd=dd;tgt=u;} }
-    if(tgt){ b.cd=2.4; M.ints.push({x:b.x,y:b.y,side:b.side,tgt,spd:440,dead:false});
+    if(tgt){ b.cd=2.4; b.ammo--; M.ints.push({x:b.x,y:b.y,side:b.side,tgt,spd:440,dead:false});
      if(b.side==='blue'||visibleTo('blue',b.x,b.y))AU.sam(); } } }
  }
- // аппараты
  for(const u of M.units){ if(u.dead)continue; const d=UDEF[u.key];
-  // РЭБ против дронов
   if(u.cls==='drone'){ let jammed=false;
    for(const b of M.buildings)if(b.alive&&b.side!==u.side&&b.type==='ew'&&b.build<=0&&dist(u.x,u.y,b.x,b.y)<BDEF.ew.range){jammed=true;break}
    u.jam=jammed?u.jam+dt:Math.max(0,u.jam-dt*1.5);
@@ -782,29 +787,41 @@ function sim(dt){
    u.x=lerp(u.ox,u.tx,u.t); u.y=lerp(u.oy,u.ty,u.t); u.alt=Math.sin(Math.PI*Math.min(1,u.t))*230;
    if(u.t>=1){u.dead=true;boom(u.tx,u.ty,d.dmg,d.rad,u.side);continue} }
   else if(u.phase==='fly'){ const dd=dist(u.x,u.y,u.tx,u.ty);
-   if(dd<14){ if(u.key==='recon'){u.phase='loiter';u.lt=d.loiter;u.ang=Math.atan2(u.y-u.ty,u.x-u.tx);}
+   const capR=u.key==='recon'?45:u.key==='decoy'?40:u.key==='strike'?20:14;
+   if(dd<capR){
+    if(u.key==='recon'||u.key==='decoy'){u.phase='loiter';u.lt=d.loiter;u.ang=Math.atan2(u.y-u.ty,u.x-u.tx);}
     else{u.dead=true;boom(u.tx,u.ty,d.dmg,d.rad,u.side);continue} }
-   else{ if(d.turn>0){ const want=Math.atan2(u.ty-u.y,u.tx-u.x);
+   else{
+    if(u.key==='strike'&&dd<130)u.term=true;
+    // неконтактный взрыватель: цель пройдена — подрыв
+    if(u.term&&dd<70&&u.pd!==undefined&&dd>u.pd+.4){u.dead=true;boom(u.x,u.y,d.dmg,d.rad,u.side);continue}
+    if(d.turn>0||u.term){ const want=Math.atan2(u.ty-u.y,u.tx-u.x);
      let da=want-u.h; while(da>Math.PI)da-=6.283; while(da<-Math.PI)da+=6.283;
-     u.h+=clamp(da,-d.turn*dt,d.turn*dt); }
-    u.x+=Math.cos(u.h)*sp*dt; u.y+=Math.sin(u.h)*sp*dt; } }
-  else if(u.phase==='loiter'){ u.lt-=dt; u.ang+=dt*1.1;
-   u.x=u.tx+Math.cos(u.ang)*55; u.y=u.ty+Math.sin(u.ang)*55; u.h=u.ang+Math.PI/2;
-   if(u.lt<=0){ u.phase='return';
-    const home=aliveType('blue'===u.side?'blue':'red','air')||aliveType(u.side,'hq');
+     const tr=u.term?10:d.turn;
+     u.h+=clamp(da,-tr*dt,tr*dt); }
+    const mv=u.term?sp*1.55:sp;
+    u.x+=Math.cos(u.h)*mv*dt; u.y+=Math.sin(u.h)*mv*dt; }
+   u.pd=dd; }
+  else if(u.phase==='loiter'){ u.lt-=dt;
+   const lr=u.key==='decoy'?45:55;
+   u.ang+=dt*(u.key==='decoy'?1.4:1.1);
+   u.x=u.tx+Math.cos(u.ang)*lr; u.y=u.ty+Math.sin(u.ang)*lr; u.h=u.ang+Math.PI/2;
+   if(u.lt<=0){
+    if(u.key==='decoy'){u.dead=true;boom(u.x,u.y,d.dmg,d.rad,u.side);continue}
+    u.phase='return';
+    const home=aliveType(u.side,'air')||aliveType(u.side,'hq');
     if(home){u.tx=home.x;u.ty=home.y;}else{u.tx=u.ox;u.ty=u.oy;} } }
   else if(u.phase==='return'){ const dd=dist(u.x,u.y,u.tx,u.ty);
-   if(dd<20){u.dead=true; if(u.side==='blue')log('razv','БПЛА «Стриж» вернулся на аэродром'); continue}
+   if(dd<45){u.dead=true; if(u.side==='blue')log('razv','БПЛА «Стриж» вернулся на аэродром'); continue}
    const want=Math.atan2(u.ty-u.y,u.tx-u.x); let da=want-u.h;
    while(da>Math.PI)da-=6.283; while(da<-Math.PI)da+=6.283;
    u.h+=clamp(da,-d.turn*dt,d.turn*dt);
    u.x+=Math.cos(u.h)*sp*dt; u.y+=Math.sin(u.h)*sp*dt; }
-  // обнаружение игроком -> тревога
   if(u.side==='red'&&!u.det&&visibleTo('blue',u.x,u.y)){ u.det=true;
-   if(u.cls==='drone'&&u.key==='recon'){log('razv','Обнаружен разведБПЛА противника, КВ '+coordStr(u.x,u.y));AU.ping();}
+   if(u.key==='recon'){log('razv','Обнаружен разведБПЛА противника, КВ '+coordStr(u.x,u.y));AU.ping();}
+   else if(u.key==='decoy'){log('razv','Малоразмерная цель — возможно приманка. ЗРК откроет огонь автоматически.');AU.ping();}
    else{ log('boy','ВОЗДУШНАЯ ЦЕЛЬ: '+UDEF[u.key].name+', курс на наш сектор!');
     if(M.alarmCd<=0){M.alarm=4;M.alarmCd=7;AU.alarm();} } }
-  // дымовой след
   u.emit-=dt;
   if(u.emit<=0&&(u.side==='blue'||visibleTo('blue',u.x,u.y))){
    u.emit=S.quality==='low'?.09:S.quality==='high'?.03:.05;
@@ -812,7 +829,6 @@ function sim(dt){
    M.parts.push({t:0,life:u.cls==='ball'?1.6:1.1,x:bx,y:by,vx:R(-4,4),vy:R(-4,4),r:u.cls==='drone'?1.6:2.6,gr:u.cls==='drone'?3:7,type:'smoke',col:'215,212,200',a:u.cls==='drone'?.14:.26}); }
  }
  M.units=M.units.filter(u=>!u.dead);
- // перехватчики
  for(const it of M.ints){ if(it.dead)continue;
   if(it.tgt.dead){it.dead=true;airburst(it.x,it.y,0);continue}
   const tx=it.tgt.x-it.tgt.alt*.22,ty=it.tgt.y-it.tgt.alt*.5;
@@ -823,7 +839,6 @@ function sim(dt){
    if(Math.random()<ch)killUnit(it.tgt,'sam',it.side);
    else{airburst(tx+R(-14,14),ty+R(-14,14),0); if(it.side==='blue')log('boy','ЗРК: промах по '+UDEF[it.tgt.key].name);} } }
  M.ints=M.ints.filter(i=>!i.dead);
- // частицы
  const cap=S.quality==='low'?260:S.quality==='high'?1300:650;
  for(let i=M.parts.length-1;i>=0;i--){ const p=M.parts[i]; p.t+=dt;
   if(p.t>=p.life){M.parts.splice(i,1);continue}
@@ -832,18 +847,14 @@ function sim(dt){
   if(p.type==='smoke'){p.vy-=6*dt;p.r+=p.gr*dt;}
   if(p.type==='ring')p.r+=p.gr*dt; }
  if(M.parts.length>cap)M.parts.splice(0,M.parts.length-cap);
- // таймеры, тряска, тревога
  M.shake=Math.max(0,M.shake-dt*10);
  M.shx=M.shake>0?R(-M.shake,M.shake):0; M.shy=M.shake>0?R(-M.shake,M.shake):0;
  M.alarm=Math.max(0,M.alarm-dt); M.alarmCd=Math.max(0,M.alarmCd-dt);
  M.pingT-=dt; if(M.pingT<=0){M.pingT=5.7; if(aliveType('blue','radar'))AU.ping();}
  M.dronePress=M.dronePress.filter(t=>S.t-t<40); M.missilePress=M.missilePress.filter(t=>S.t-t<40);
- // ИИ
  M.botT-=dt; if(M.botT<=0){M.botT=DIFFS[S.diff].tick;botThink();}
- // разведка игрока: новые объекты
  for(const b of M.buildings)if(b.alive&&b.side==='red'&&!M.playerKnown.has(b.id)&&visibleTo('blue',b.x,b.y)){
   M.playerKnown.add(b.id); log('razv','Разведка: обнаружен объект — '+BDEF[b.type].name+', КВ '+coordStr(b.x,b.y)); }
- // условия победы
  const hqB=aliveType('blue','hq'),hqR=aliveType('red','hq');
  if(!hqB&&!hqR)return endMatch('draw','Взаимное уничтожение командных пунктов');
  if(!hqR)return endMatch('win','Командный пункт противника уничтожен');
@@ -856,12 +867,11 @@ function sim(dt){
 function score(sd){return M.side[sd].stats.dmg+60*M.side[sd].stats.kills}
 function coordStr(x,y){ return GRID_L[clamp(Math.floor(x/100),0,15)]+'-'+String(clamp(Math.floor(y/100)+1,1,9)).padStart(2,'0'); }
 
-/* ================= 10. ИИ ПРОТИВНИКА ================= */
+/* ================= 10. ИИ ================= */
 function botThink(){
  const D=DIFFS[S.diff],sd=M.side.red;
  for(const b of M.buildings)if(b.alive&&b.side==='blue'&&visibleTo('red',b.x,b.y))M.botKnown.add(b.id);
  const known=M.buildings.filter(b=>b.alive&&b.side==='blue'&&M.botKnown.has(b.id));
- // строительство
  const want=[];
  if(!aliveType('red','air'))want.push('air');
  if(!aliveType('red','silo'))want.push('silo');
@@ -872,7 +882,6 @@ function botThink(){
  if(countType('red','radar')<2)want.push('radar');
  for(const w of want){ if(sd.supply>=BDEF[w].cost+60&&M.buildings.filter(b=>b.alive&&b.side==='red').length<14){
   if(botPlace(w))break; } }
- // ремонт
  let worst=null;
  for(const b of M.buildings)if(b.alive&&b.side==='red'&&b.build<=0&&b.hp<b.max*.5){
   if(!worst||b.hp/b.max<worst.hp/worst.max)worst=b; }
@@ -880,12 +889,10 @@ function botThink(){
   if(sd.supply>cost+140){sd.supply-=cost;worst.hp=worst.max;} }
  if(S.mode==='training')return;
  if(Math.random()>D.aggr)return;
- // атака
- if(!known.length){ if(sd.supply>=80&&M.cds.red.recon<=0){
+ if(!known.length){ if(sd.supply>=70&&M.cds.red.recon<=0){
    const guess=[[W-170,450],[W-330,290],[W-330,620],[W-560,450]][(Math.random()*4)|0];
    tryLaunch('red','recon',guess[0]+R(-90,90),guess[1]+R(-90,90),true); }
   return; }
- // выбор цели
  const weights=known.map(b=>{ let w=1;
   if(b.type==='sam')w=2.6; if(b.type==='radar')w=2.2; if(b.type==='air')w=2.3;
   if(b.type==='silo')w=2.5; if(b.type==='depot')w=1.4; if(b.type==='ew')w=1.6;
@@ -894,15 +901,18 @@ function botThink(){
  let ti=0; for(let i=1;i<weights.length;i++)if(weights[i]>weights[ti])ti=i;
  const tgt=known[ti];
  const defended=M.buildings.some(b=>b.alive&&b.side==='blue'&&b.type==='sam'&&M.botKnown.has(b.id)&&dist(b.x,b.y,tgt.x,tgt.y)<BDEF.sam.range+40);
- // выбор оружия
+ // бот тоже выжигает БК приманками
+ if(defended&&S.diff!=='easy'&&M.cds.red.decoy<=0&&sd.supply>=60){
+  tryLaunch('red','decoy',tgt.x+R(-40,40),tgt.y+R(-40,40),true);
+  if(S.diff==='hard')tryLaunch('red','decoy',tgt.x+R(-60,60),tgt.y+R(-60,60),true); }
  let key=null;
  if(defended&&M.cds.red.ball<=0&&sd.supply>=240)key='ball';
  else if(tgt.type==='hq'||tgt.type==='sam'||tgt.type==='silo'){
   if(M.cds.red.cruise<=0&&sd.supply>=130)key='cruise';
-  else if(M.cds.red.strike<=0&&sd.supply>=70)key='strike'; }
- else{ if(M.cds.red.strike<=0&&sd.supply>=70)key='strike';
+  else if(M.cds.red.strike<=0&&sd.supply>=60)key='strike'; }
+ else{ if(M.cds.red.strike<=0&&sd.supply>=60)key='strike';
   else if(M.cds.red.cruise<=0&&sd.supply>=130)key='cruise'; }
- if(!key&&M.cds.red.strike<=0&&sd.supply>=110)key='strike';
+ if(!key&&M.cds.red.strike<=0&&sd.supply>=100)key='strike';
  if(key){ const sc=D.scatter;
   const ok=tryLaunch('red',key,tgt.x+R(-sc,sc),tgt.y+R(-sc,sc),true);
   if(ok&&S.diff==='hard'&&sd.supply>=370&&M.cds.red.cruise<=0&&M.cds.red.ball<=0){
@@ -940,7 +950,6 @@ function render(now){
  c.setTransform(dpr,0,0,dpr,0,0); c.fillStyle=T.outer; c.fillRect(0,0,cw,ch);
  c.save(); c.translate(ox,oy); c.scale(scl,scl);
  c.drawImage(terrain,0,0); c.drawImage(decals,0,0);
- // тени облаков
  c.fillStyle='rgba(8,12,8,'+T.cloud+')';
  for(const cl of clouds){ cl.x+=cl.v*.016; if(cl.x-cl.w>W)cl.x=-cl.w;
   c.beginPath(); c.ellipse(cl.x,cl.y,cl.w,cl.h,0,0,6.29); c.fill(); }
@@ -974,20 +983,20 @@ function drawBuildings(c){
   if(b.side==='red'&&S.fog&&!S.over&&!visibleTo('blue',b.x,b.y))continue;
   const d=BDEF[b.type],col=SIDE_COL[b.side];
   c.save(); c.translate(b.x,b.y);
-  if(!b.alive){ // руины
+  if(!b.alive){
    c.fillStyle='rgba(28,24,20,.75)'; c.fillRect(-d.r*.8,-d.r*.55,d.r*1.6,d.r*1.1);
    c.strokeStyle='rgba(60,52,42,.8)'; c.lineWidth=2;
    c.beginPath(); c.moveTo(-d.r*.7,-d.r*.4); c.lineTo(d.r*.5,d.r*.4); c.moveTo(d.r*.6,-d.r*.3); c.lineTo(-d.r*.4,d.r*.5); c.stroke();
    c.restore(); continue; }
   c.fillStyle='rgba(0,0,0,.28)'; c.beginPath(); c.ellipse(3,5,d.r*1.05,d.r*.7,0,0,6.29); c.fill();
-  if(b.build>0){ // стройка
+  if(b.build>0){
    c.strokeStyle=col; c.globalAlpha=.6; c.setLineDash([6,5]); c.lineWidth=1.5;
    c.strokeRect(-d.r,-d.r*.7,d.r*2,d.r*1.4); c.setLineDash([]);
    c.beginPath(); c.moveTo(-d.r,-d.r*.7); c.lineTo(d.r,d.r*.7); c.moveTo(d.r,-d.r*.7); c.lineTo(-d.r,d.r*.7); c.stroke();
-   c.globalAlpha=1; const pr=1-b.build/d.bt;
+   c.globalAlpha=1; const pr=1-b.build/(b.redeploy?5:d.bt);
    c.strokeStyle='#ffb454'; c.lineWidth=3; c.beginPath(); c.arc(0,0,d.r*.5,-Math.PI/2,-Math.PI/2+pr*6.283); c.stroke();
    c.font='700 10px "JetBrains Mono",monospace'; c.fillStyle='#ffb454'; c.textAlign='center';
-   c.fillText(Math.ceil(b.build)+'с',0,d.r+14); c.restore(); continue; }
+   c.fillText((b.redeploy?'развёрт. ':'')+Math.ceil(b.build)+'с',0,d.r+14); c.restore(); continue; }
   const night=S.theme==='night',body=night?'#3a443c':'#5c6058',dark=night?'#2a322c':'#454a42',lite=night?'#4a564c':'#71766c';
   if(b.type==='hq'){ c.fillStyle=body; rr(c,-24,-18,48,36,5); c.fill();
    c.fillStyle=dark; rr(c,-16,-11,32,22,3); c.fill();
@@ -1012,7 +1021,11 @@ function drawBuildings(c){
    c.fillStyle=body; rr(c,-16,-10,32,20,3); c.fill();
    c.fillStyle=dark; for(let i=0;i<4;i++){c.beginPath();c.arc(-8+i*7,-4,3,0,6.29);c.fill();}
    c.strokeStyle=col; c.lineWidth=2; c.beginPath(); c.moveTo(10,-6); c.lineTo(22,-10); c.moveTo(10,0); c.lineTo(24,0); c.moveTo(10,6); c.lineTo(22,10); c.stroke();
-   c.restore(); }
+   c.restore();
+   // боекомплект: точки над пусковой
+   for(let i=0;i<BDEF.sam.ammo;i++){ c.fillStyle=i<b.ammo?col:'rgba(15,20,15,.85)';
+    c.fillRect(-17+i*6,-d.r-21,4,4); }
+   c.strokeStyle='rgba(141,255,87,.25)'; c.lineWidth=.7; c.strokeRect(-18,-d.r-22,36,6); }
   else if(b.type==='ew'){ c.fillStyle=body; rr(c,-13,-9,26,18,2); c.fill();
    c.strokeStyle=lite; c.lineWidth=1.6;
    c.beginPath(); c.moveTo(-8,-9); c.lineTo(-8,-24); c.moveTo(0,-9); c.lineTo(0,-28); c.moveTo(8,-9); c.lineTo(8,-24); c.stroke();
@@ -1040,8 +1053,8 @@ function drawBuildings(c){
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function drawUnits(c){
  for(const u of M.units){ if(!unitVisible(u))continue;
-  const col=SIDE_COL[u.side],d=UDEF[u.key];
-  if(u.cls==='ball'){ // тень на земле + аппарат в небе
+  const col=SIDE_COL[u.side];
+  if(u.cls==='ball'){
    c.fillStyle='rgba(0,0,0,'+(0.3-u.alt*.0008)+')';
    c.beginPath(); c.ellipse(u.x,u.y,7+u.alt*.02,3.5+u.alt*.01,0,0,6.29); c.fill();
    const bx=u.x-u.alt*.22,by=u.y-u.alt*.5,k=1+u.alt/280;
@@ -1059,9 +1072,16 @@ function drawUnits(c){
    c.fillRect(-7,-1.3,14,2.6); c.fillRect(-2,-8,2.6,16);
    c.beginPath(); c.moveTo(-7,0); c.lineTo(-10,-3.5); c.lineTo(-10,3.5); c.closePath(); c.fill();
    c.fillStyle='rgba(200,200,190,.35)'; c.beginPath(); c.arc(8,0,3.4,0,6.29); c.fill(); }
+  else if(u.key==='decoy'){ c.fillStyle=S.theme==='night'?'#8a9478':'#6a6f58';
+   c.fillRect(-5,-1,10,2); c.fillRect(-1.5,-6,2,12);
+   c.beginPath(); c.moveTo(-5,0); c.lineTo(-8,-2.6); c.lineTo(-8,2.6); c.closePath(); c.fill();
+   c.strokeStyle='rgba(255,180,84,'+(0.3+0.2*Math.sin(S.t*8+u.wob))+')'; c.lineWidth=1; c.setLineDash([3,3]);
+   c.beginPath(); c.arc(0,0,10,0,6.29); c.stroke(); c.setLineDash([]); }
   else if(u.key==='strike'){ c.fillStyle=S.theme==='night'?'#6a7468':'#484f45';
    c.beginPath(); c.moveTo(9,0); c.lineTo(-4,-7); c.lineTo(-7,-2); c.lineTo(-5,0); c.lineTo(-7,2); c.lineTo(-4,7); c.closePath(); c.fill();
-   c.fillStyle='#ffb454'; c.beginPath(); c.arc(7,0,1.6,0,6.29); c.fill(); }
+   c.fillStyle=u.term?'#ff8c4a':'#ffb454'; c.beginPath(); c.arc(7,0,u.term?2.2:1.6,0,6.29); c.fill();
+   if(u.term){ c.fillStyle='rgba(255,150,70,'+R(.4,.8)+')';
+    c.beginPath(); c.moveTo(-7,-1.4); c.lineTo(-13-R(0,4),0); c.lineTo(-7,1.4); c.closePath(); c.fill(); } }
   else{ c.fillStyle=S.theme==='night'?'#9aa498':'#6e746a';
    c.beginPath(); c.moveTo(11,0); c.lineTo(6,-1.8); c.lineTo(-8,-1.8); c.lineTo(-11,0); c.lineTo(-8,1.8); c.lineTo(6,1.8); c.closePath(); c.fill();
    c.fillRect(-2,-5,3,10); c.fillRect(-9,-3.4,2,6.8);
@@ -1088,7 +1108,10 @@ function drawParts(c){
   else if(p.type==='ring'){ c.strokeStyle='rgba('+p.col+','+(p.a*k)+')'; c.lineWidth=2.5*k+.5;
    c.beginPath(); c.arc(p.x,p.y,p.r,0,6.29); c.stroke(); }
   else if(p.type==='flash'){ c.fillStyle='rgba(255,248,220,'+(0.85*k)+')';
-   c.beginPath(); c.arc(p.x,p.y,p.r*(1.3-k*.3),0,6.29); c.fill(); } }
+   c.beginPath(); c.arc(p.x,p.y,p.r*(1.3-k*.3),0,6.29); c.fill(); }
+  else if(p.type==='text'){ c.font='700 13px "JetBrains Mono",monospace'; c.textAlign='center';
+   c.fillStyle='rgba(0,0,0,'+(0.5*k)+')'; c.fillText(p.str,p.x+1,p.y+1);
+   c.fillStyle='rgba('+p.col+','+k+')'; c.fillText(p.str,p.x,p.y); } }
 }
 function drawFog(c){
  const k=FW/W;
@@ -1123,7 +1146,8 @@ function drawTargeting(c){
   c.fillStyle=col; c.beginPath(); c.arc(w.x,w.y,2,0,6.29); c.fill();
   c.font='11px "JetBrains Mono",monospace'; c.textAlign='left'; c.fillStyle=col;
   c.fillText(d.name+' • '+d.cost+' ⬢'+(own?' • СВОЯ ТЕРРИТОРИЯ':''),w.x+Math.max(20,d.rad)+8,w.y+4); }
- else{ const d=BDEF[t.key],ok=canPlace('blue',t.key,w.x,w.y)&&M.side.blue.supply>=d.cost;
+ else{ const mv=t.kind==='move',d=BDEF[mv?'sam':t.key],cost=mv?20:d.cost;
+  const ok=canPlace('blue',mv?'sam':t.key,w.x,w.y,mv?t.b:null)&&M.side.blue.supply>=cost;
   const col=ok?'#8dff57':'#ff5340';
   c.globalAlpha=.55; c.fillStyle=col;
   c.fillRect(w.x-d.r,w.y-d.r*.7,d.r*2,d.r*1.4); c.globalAlpha=1;
@@ -1131,8 +1155,10 @@ function drawTargeting(c){
   const rad=d.range||d.vision;
   if(rad){ c.strokeStyle=col; c.globalAlpha=.35; c.setLineDash([8,7]);
    c.beginPath(); c.arc(w.x,w.y,rad,0,6.29); c.stroke(); c.setLineDash([]); c.globalAlpha=1; }
+  if(mv&&t.b&&t.b.alive){ c.strokeStyle='rgba(84,215,255,.4)'; c.setLineDash([6,6]);
+   c.beginPath(); c.moveTo(t.b.x,t.b.y); c.lineTo(w.x,w.y); c.stroke(); c.setLineDash([]); }
   c.font='11px "JetBrains Mono",monospace'; c.textAlign='left'; c.fillStyle=col;
-  c.fillText(d.name+' • '+d.cost+' ⬢'+(ok?'':' • НЕЛЬЗЯ'),w.x+d.r+8,w.y+4); }
+  c.fillText((mv?'Передислокация ЗРК':d.name)+' • '+cost+' ⬢'+(ok?'':' • НЕЛЬЗЯ'),w.x+d.r+8,w.y+4); }
 }
 
 /* ================= 12. ВВОД ================= */
@@ -1173,7 +1199,15 @@ cvs.addEventListener('wheel',e=>{ e.preventDefault();
  cam.x=before.x-(mx-cw/2)/ns; cam.y=before.y-(my-ch/2)/ns; },{passive:false});
 function handleTap(w){
  if(S.screen!=='match'||S.paused||S.over)return;
- if(M.target){ if(M.target.kind==='strike'){ tryLaunch('blue',M.target.key,w.x,w.y,false); }
+ if(M.target){
+  if(M.target.kind==='strike'){ tryLaunch('blue',M.target.key,w.x,w.y,false); }
+  else if(M.target.kind==='move'){ const b=M.target.b;
+   if(!b||!b.alive){setTarget(null);return}
+   if(M.side.blue.supply<20){toast('Нужно 20 ⬢ на передислокацию','err');return}
+   if(!canPlace('blue','sam',w.x,w.y,b)){toast('Здесь развернуть ЗРК нельзя','err');return}
+   M.side.blue.supply-=20; b.x=w.x; b.y=w.y; b.build=5; b.redeploy=true;
+   log('eco','ЗРК передислоцирован: развёртывание 5 с'); AU.click();
+   setTarget(null); updateSelPanel(); }
   else{ const d=BDEF[M.target.key];
    if(M.buildings.filter(b=>b.alive&&b.side==='blue').length>=14){toast('Лимит объектов (14)','err');AU.err();return}
    if(M.side.blue.supply<d.cost){toast('Недостаточно снабжения','err');AU.err();return}
@@ -1190,7 +1224,7 @@ function cancelAction(){ if(M&&M.target)setTarget(null); else if(M){M.sel=null;u
 function setTarget(t){ if(M)M.target=t;
  document.body.classList.toggle('aiming',!!t);
  document.querySelectorAll('.card').forEach(el=>el.classList.remove('on'));
- if(t){ const el=document.querySelector('.card[data-kind="'+t.kind+'"][data-key="'+t.key+'"]');
+ if(t&&t.kind!=='move'){ const el=document.querySelector('.card[data-kind="'+t.kind+'"][data-key="'+t.key+'"]');
   if(el)el.classList.add('on'); } }
 window.addEventListener('keydown',e=>{
  if(e.target.tagName==='INPUT')return;
@@ -1203,8 +1237,8 @@ window.addEventListener('keydown',e=>{
    else S.paused?resumeGame():openModal('mPause'); } return; }
  if(code==='KeyM'){toggleSound();return}
  if(S.screen!=='match'||S.paused||S.over)return;
- const strikes=['recon','strike','cruise','ball'],builds=['radar','sam','ew','depot','air','silo'];
- const di=['Digit1','Digit2','Digit3','Digit4'].indexOf(code);
+ const strikes=['recon','strike','decoy','cruise','ball'],builds=['radar','sam','ew','depot','air','silo'];
+ const di=['Digit1','Digit2','Digit3','Digit4','Digit5'].indexOf(code);
  if(di>=0){toggleStrike(strikes[di]);return}
  const bi=['KeyQ','KeyW','KeyE','KeyR','KeyT','KeyY'].indexOf(code);
  if(bi>=0){toggleBuild(builds[bi]);return}
@@ -1237,11 +1271,11 @@ function log(cat,msg){ const el=document.createElement('div');
  while(list.children.length>60)list.removeChild(list.lastChild); }
 function buildCards(){
  const sc=$('strikeCards'),bc=$('buildCards'); sc.innerHTML=''; bc.innerHTML='';
- const keys=['1','2','3','4'],bkeys=['Q','W','E','R','T','Y'];
+ const keys=['1','2','3','4','5'],bkeys=['Q','W','E','R','T','Y'];
  Object.keys(UDEF).forEach((k,i)=>{ const d=UDEF[k],el=document.createElement('button');
   el.className='card'; el.dataset.kind='strike'; el.dataset.key=k;
-  el.innerHTML='<span class="key">'+keys[i]+'</span><div class="cname"><svg style="color:var(--cyn)"><use href="#'+d.icon+'"/></svg>'+d.name+'</div>'+
-   '<div class="ccost">⬢ '+d.cost+'</div><div class="csub">'+d.sub+'</div><div class="cd"></div>';
+  el.innerHTML='<span class="key">'+keys[i]+'</span><div class="cname"><svg style="color:'+(k==='decoy'?'var(--amb)':'var(--cyn)')+'"><use href="#'+d.icon+'"/></svg>'+d.name+'</div>'+
+   '<div class="ccost">⬢ '+d.cost+'</div><div class="csub">'+d.sub+' • рой '+CAPS[k]+'</div><div class="cd"></div>';
   el.onclick=()=>toggleStrike(k); bindTip(el,()=>unitTip(k)); sc.appendChild(el); });
  Object.keys(BDEF).filter(k=>k!=='hq').forEach((k,i)=>{ const d=BDEF[k],el=document.createElement('button');
   el.className='card'; el.dataset.kind='build'; el.dataset.key=k;
@@ -1252,6 +1286,7 @@ function buildCards(){
 function unitTip(k){ const d=UDEF[k];
  return '<h4>'+d.name+'</h4><div class="tr"><span>Цена</span><b>'+d.cost+' ⬢</b></div>'+
   '<div class="tr"><span>Перезарядка</span><b>'+d.cd+' с</b></div>'+
+  '<div class="tr"><span>Рой (в небе)</span><b>до '+CAPS[k]+'</b></div>'+
   (d.dmg?'<div class="tr"><span>Урон / радиус</span><b>'+d.dmg+' / '+d.rad+'</b></div>':'')+
   '<div class="tr"><span>Носитель</span><b>'+BDEF[d.req].name+'</b></div>'+
   '<div class="fl">'+d.fl+'</div><div class="ct">'+d.ct+'</div>'; }
@@ -1259,6 +1294,7 @@ function buildTip(k){ const d=BDEF[k];
  return '<h4>'+d.name+'</h4><div class="tr"><span>Цена</span><b>'+d.cost+' ⬢</b></div>'+
   '<div class="tr"><span>Прочность</span><b>'+d.hp+'</b></div>'+
   '<div class="tr"><span>Строительство</span><b>'+d.bt+' с</b></div>'+
+  (d.ammo?'<div class="tr"><span>Боекомплект</span><b>'+d.ammo+' ракет, +1/'+d.reload+'с</b></div>':'')+
   '<div class="fl">'+d.desc+'</div>'; }
 function bindTip(el,fn){ el.addEventListener('pointerenter',()=>{ const tt=$('tooltip');
   tt.innerHTML=fn(); tt.style.display='block';
@@ -1281,15 +1317,20 @@ function updateSelPanel(){
  $('selName').textContent=d.name+' • '+SIDENAME[b.side];
  $('selName').className='sname '+b.side;
  $('selHpFill').style.transform='scaleX('+(b.hp/b.max)+')';
- $('selHpTxt').textContent='Прочность: '+Math.ceil(b.hp)+' / '+b.max+(b.build>0?' • строится '+Math.ceil(b.build)+'с':'');
+ let hpTxt='Прочность: '+Math.ceil(b.hp)+' / '+b.max+(b.build>0?(b.redeploy?' • развёртывание ':' • строится ')+Math.ceil(b.build)+'с':'');
+ if(b.type==='sam'&&b.build<=0)hpTxt+=' • БК '+b.ammo+'/'+BDEF.sam.ammo+(b.ammo<BDEF.sam.ammo?' (+1 через '+Math.ceil(BDEF.sam.reload-b.rl)+'с)':'');
+ $('selHpTxt').textContent=hpTxt;
  $('selDesc').textContent=d.desc;
  const own=b.side==='blue'&&b.build<=0;
  $('repairBtn').style.display=own?'':'none';
  $('demolishBtn').style.display=own&&b.type!=='hq'?'':'none';
+ $('moveBtn').style.display=own&&b.type==='sam'?'':'none';
  if(own){ const cost=Math.ceil((b.max-b.hp)*.3);
   $('repairBtn').textContent='Ремонт · '+cost+' ⬢';
   $('repairBtn').disabled=cost<=0||M.side.blue.supply<cost;
-  $('demolishBtn').textContent='Снести · +'+Math.floor(d.cost*.35)+' ⬢'; }
+  $('demolishBtn').textContent='Снести · +'+Math.floor(d.cost*.35)+' ⬢';
+  $('moveBtn').textContent='Передислокация · 20 ⬢';
+  $('moveBtn').disabled=M.side.blue.supply<20; }
 }
 $('repairBtn').onclick=()=>{ const b=M.sel; if(!b||b.side!=='blue')return;
  const cost=Math.ceil((b.max-b.hp)*.3);
@@ -1297,6 +1338,10 @@ $('repairBtn').onclick=()=>{ const b=M.sel; if(!b||b.side!=='blue')return;
  M.side.blue.supply-=cost; b.hp=b.max;
  log('eco','Ремонт завершён: '+BDEF[b.type].name+' (−'+cost+' ⬢)'); AU.click();
  M.parts.push({t:0,life:.5,x:b.x,y:b.y,r:8,gr:80,type:'ring',col:'141,255,87',a:.8}); updateSelPanel(); };
+$('moveBtn').onclick=()=>{ const b=M.sel; if(!b||b.side!=='blue'||b.type!=='sam'||b.build>0)return;
+ if(M.side.blue.supply<20){toast('Нужно 20 ⬢ на передислокацию','err');return}
+ setTarget({kind:'move',key:'sam',b});
+ toast('Выберите новую позицию ЗРК на карте','ok'); };
 $('demolishBtn').onclick=()=>{ const b=M.sel; if(!b||b.side!=='blue'||b.type==='hq')return;
  const refund=Math.floor(BDEF[b.type].cost*.35);
  M.side.blue.supply=Math.min(999,M.side.blue.supply+refund); b.alive=false; M.sel=null;
@@ -1315,31 +1360,32 @@ function updateHUD(){
  $('scoreWrap').style.display=timed?'flex':'none';
  if(timed){ $('scoreWrap').innerHTML='<span class="sb">С:'+Math.round(score('blue'))+'</span><span class="sr">К:'+Math.round(score('red'))+'</span>'; }
  $('alarm').style.display=M.alarm>0?'block':'none';
- // карточки ударов
  document.querySelectorAll('#strikeCards .card').forEach(el=>{ const k=el.dataset.key,d=UDEF[k];
   const cd=M.cds.blue[k],noaff=M.side.blue.supply<d.cost,locked=!aliveType('blue',d.req);
+  const cnt=M.units.filter(u=>u.side==='blue'&&u.key===k).length,atCap=cnt>=CAPS[k];
   el.classList.toggle('noafford',noaff&&!locked); el.classList.toggle('locked',locked);
   const cdEl=el.querySelector('.cd');
   cdEl.style.height=cd>0?(cd/d.cd*100)+'%':'0';
   cdEl.textContent=cd>0?Math.ceil(cd):'';
   let lm=el.querySelector('.lockmsg');
-  if(locked){ if(!lm){lm=document.createElement('div');lm.className='lockmsg';el.appendChild(lm);}
-   lm.textContent='нет: '+BDEF[d.req].name; }
+  if(locked||atCap){ if(!lm){lm=document.createElement('div');lm.className='lockmsg';el.appendChild(lm);}
+   lm.classList.toggle('cap',!locked);
+   lm.textContent=locked?'нет: '+BDEF[d.req].name:'рой заполнен '+cnt+'/'+CAPS[k]; }
   else if(lm)lm.remove(); });
  document.querySelectorAll('#buildCards .card').forEach(el=>{ const k=el.dataset.key;
   el.classList.toggle('noafford',M.side.blue.supply<BDEF[k].cost);
   el.querySelector('.cnt').textContent='×'+countType('blue',k); });
- // разведсводка
  const hqVis=hqR.alive&&(!S.fog||visibleTo('blue',hqR.x,hqR.y));
  if(hqVis)M.intelSupply={v:Math.round(M.side.red.supply/10)*10,t:S.t};
  const disc=M.buildings.filter(b=>b.alive&&b.side==='red'&&M.playerKnown.has(b.id)).length;
  const tot=M.buildings.filter(b=>b.alive&&b.side==='red').length;
+ const enemySams=M.buildings.filter(b=>b.alive&&b.side==='red'&&b.type==='sam'&&b.build<=0&&(!S.fog||visibleTo('blue',b.x,b.y)));
  let intel='<div class="irow">Обнаружено объектов противника: <b>'+disc+'</b> из '+tot+'</div>';
  intel+='<div class="irow">Снабжение противника: '+(M.intelSupply?'<b>~'+M.intelSupply.v+' ⬢</b> <span style="color:var(--faint)">(данные '+Math.floor(S.t-M.intelSupply.t)+' с назад'+(hqVis?', актуально':'')+'</span>)':'<span style="color:var(--faint)">нет данных — нужен обзор его КП</span>')+'</div>';
+ if(enemySams.length)intel+='<div class="irow">ЗРК противника в зоне разведки: '+enemySams.map(b=>'<b>БК '+b.ammo+'/6</b>').join(' • ')+'</div>';
  intel+='<div class="irow">Воздушных целей в небе: <b>'+M.units.filter(u=>u.side==='red'&&unitVisible(u)).length+'</b> • наших аппаратов: <b>'+M.units.filter(u=>u.side==='blue').length+'</b></div>';
- intel+='<div class="irow" style="color:var(--faint)">Совет: уничтожьте аэродром и ракетный комплекс противника — он лишится целых классов оружия.</div>';
+ intel+='<div class="irow" style="color:var(--faint)">Тактика: приманки «Мираж» выжигают БК ЗРК (точки над пусковой). Пустой БК = окно 12+ секунд для ударной волны.</div>';
  $('intelPane').innerHTML=intel;
- // статистика
  const rows=[['Нанесено урона','dmg',1],['Уничтожено объектов','kills'],['Запущено аппаратов','launches'],['Перехвачено ЗРК','intercepts'],['Подавлено РЭБ','jams'],['Построено объектов','built'],['Потеряно объектов','lost'],['Потеряно аппаратов','unitsLost'],['Получено снабжения','earned',1]];
  let st='<table><tr><th>Показатель</th><th style="color:var(--cyn)">Синие</th><th style="color:var(--red)">Красные</th></tr>';
  rows.forEach(r=>{ const b=M.side.blue.stats[r[1]],rd=M.side.red.stats[r[1]];
@@ -1347,17 +1393,19 @@ function updateHUD(){
  $('statsPane').innerHTML=st+'</table>';
  updateSelPanel();
 }
-/* ---- модальные окна ---- */
+/* ---- модальные окна (исправлено наложение) ---- */
 let modalStack=[],modalResume=false;
 function openModal(id){ if(modalStack.length===0)modalResume=!S.paused&&S.screen==='match'&&!S.over;
- modalStack.push(id); $(id).classList.add('on');
+ modalStack.push(id); const el=$(id);
+ el.style.zIndex=50+modalStack.length; el.classList.add('on');
  if(S.screen==='match'&&!S.over)S.paused=true; setTarget(null); AU.click(); }
-function closeModal(){ const id=modalStack.pop(); if(id)$(id).classList.remove('on');
+function closeModal(){ const id=modalStack.pop();
+ if(id){const el=$(id);el.classList.remove('on');el.style.zIndex='';}
  if(modalStack.length===0&&modalResume&&S.screen==='match'&&!S.over)S.paused=false; AU.click(); }
 document.querySelectorAll('.modal').forEach(m=>{
  m.addEventListener('pointerdown',e=>{if(e.target===m&&m.id!=='mPause')closeModal();});
  m.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeModal); });
-function resumeGame(){ while(modalStack.length){const id=modalStack.pop();$(id).classList.remove('on');}
+function resumeGame(){ while(modalStack.length){const id=modalStack.pop();const el=$(id);el.classList.remove('on');el.style.zIndex='';}
  S.paused=false; AU.click(); }
 $('pauseBtn').onclick=()=>{ if(S.screen!=='match'||S.over)return; S.paused?resumeGame():openModal('mPause'); };
 $('menuBtn').onclick=()=>{ if(S.screen==='match'&&!S.over)openModal('mPause'); };
@@ -1370,7 +1418,6 @@ $('confirmYes').onclick=()=>{ resumeGame(); endMatch('lose','Капитуляц�
 $('exitBtn').onclick=()=>{ resumeGame(); toMenu(); };
 $('speedBtn').onclick=()=>{ const sp=[1,1.5,2]; S.speed=sp[(sp.indexOf(S.speed)+1)%3];
  $('speedBtn').textContent='×'+S.speed; AU.click(); toast('Скорость симуляции ×'+S.speed,'ok'); };
-/* ---- звук ---- */
 function toggleSound(){ S.sound=!S.sound; AU.init(); AU.applyVol(); syncSound(); saveSet(); AU.click(); }
 function syncSound(){ $('soundBtn').textContent=S.sound?'♪':'✕';
  $('soundBtn').style.color=S.sound?'var(--grn)':'var(--red)';
@@ -1381,7 +1428,7 @@ let defSpeed=1;
 const DEFSET={theme:'day',quality:'med',fog:true,shake:true,volS:.8,volM:.5,sound:true,diff:'norm',mode:'classic',speed:1};
 function saveSet(){ try{localStorage.setItem('rubezh_set',JSON.stringify({theme:S.theme,quality:S.quality,fog:S.fog,shake:S.shake,volS:S.volS,volM:S.volM,sound:S.sound,diff:S.diff,mode:S.mode,speed:defSpeed}));}catch(e){} }
 function loadSet(){ try{ const s=JSON.parse(localStorage.getItem('rubezh_set'));
- if(s)Object.assign(S,{theme:s.theme||'day',quality:s.quality||'med',fog:s.fog!==false,shake:s.shake!==false,volS:s.volS??.8,volM:s.volM??.5,sound:s.sound!==false,diff:s.diff||'norm',mode:s.mode||'classic'}),defSpeed=s.speed||1;
+ if(s){Object.assign(S,{theme:s.theme||'day',quality:s.quality||'med',fog:s.fog!==false,shake:s.shake!==false,volS:s.volS??.8,volM:s.volM??.5,sound:s.sound!==false,diff:s.diff||'norm',mode:s.mode||'classic'});defSpeed=s.speed||1;}
  }catch(e){} }
 function applyTheme(){ genTerrain(S.seed); }
 function buildSettingsUI(){
@@ -1392,7 +1439,7 @@ function buildSettingsUI(){
  mk($('themeChipsMenu'),th,()=>S.theme,v=>{S.theme=v;applyTheme();});
  mk($('themeChipsSet'),th,()=>S.theme,v=>{S.theme=v;applyTheme();});
  mk($('qualitySeg'),[{v:'low',n:'Низкое'},{v:'med',n:'Среднее'},{v:'high',n:'Высокое'}],()=>S.quality,v=>{S.quality=v;fit();});
- mk($('speedSeg'),[{v:1,n:'×1'},{v:1.5,n:'×1.5'},{v:2,n:'×2'}],()=>defSpeed,v=>{defSpeed=v;if(S.screen==='match')S.speed=v,$('speedBtn').textContent='×'+v;});
+ mk($('speedSeg'),[{v:1,n:'×1'},{v:1.5,n:'×1.5'},{v:2,n:'×2'}],()=>defSpeed,v=>{defSpeed=v;if(S.screen==='match'){S.speed=v;$('speedBtn').textContent='×'+v;}});
  mk($('diffSeg'),Object.keys(DIFFS).map(k=>({v:k,n:DIFFS[k].name})),()=>S.diff,v=>{S.diff=v;});
  $('diffDesc').textContent=DIFFS[S.diff].desc;
  $('setFog').classList.toggle('on',S.fog); $('setShake').classList.toggle('on',S.shake);
@@ -1405,7 +1452,6 @@ $('setVolS').oninput=e=>{S.volS=e.target.value/100;AU.applyVol();saveSet();};
 $('setVolM').oninput=e=>{S.volM=e.target.value/100;AU.applyVol();saveSet();};
 $('resetSettings').onclick=()=>{ Object.assign(S,{theme:DEFSET.theme,quality:DEFSET.quality,fog:DEFSET.fog,shake:DEFSET.shake,volS:DEFSET.volS,volM:DEFSET.volM,sound:DEFSET.sound});
  defSpeed=1; AU.applyVol(); applyTheme(); saveSet(); buildSettingsUI(); fit(); toast('Настройки сброшены','ok'); };
-/* ---- меню ---- */
 function buildMenuModes(){ const box=$('modeCards'); box.innerHTML='';
  Object.keys(MODES).forEach(k=>{ const m=MODES[k],el=document.createElement('button');
   el.className='mode'+(S.mode===k?' on':'');
@@ -1423,10 +1469,9 @@ $('menuHelp').onclick=()=>openModal('mHelp');
 $('menuDeploy').onclick=()=>openModal('mDeploy');
 function toMenu(){ S.screen='menu'; S.over=true; $('debrief').classList.remove('on'); $('menu').classList.add('on');
  setTarget(null); buildMenuModes(); }
-/* ---- дебрифинг ---- */
 function endMatch(result,reason){
  if(S.over)return; S.over=true; S.screen='debrief'; setTarget(null);
- while(modalStack.length){const id=modalStack.pop();$(id).classList.remove('on');}
+ while(modalStack.length){const id=modalStack.pop();const el=$(id);el.classList.remove('on');el.style.zIndex='';}
  const st=$('debStamp');
  st.textContent=result==='win'?'ПОБЕДА':result==='lose'?'ПОРАЖЕНИЕ':'НИЧЬЯ';
  st.className=result==='win'?'win':result==='lose'?'lose':'draw';
@@ -1445,7 +1490,7 @@ $('rematchBtn').onclick=()=>{ $('debrief').classList.remove('on'); S.screen='mat
  genTerrain(S.seed); newMatch(); AU.click(); };
 $('toMenuBtn').onclick=()=>{ toMenu(); AU.click(); };
 
-/* ================= 14. ГЛАВНЫЙ ЦИКЛ И ЗАПУСК ================= */
+/* ================= 14. ЦИКЛ И ЗАПУСК ================= */
 let last=performance.now(),acc=0,uiT=0;
 function frame(now){
  requestAnimationFrame(frame);
@@ -1458,7 +1503,7 @@ function frame(now){
  if(AU.ok&&AU.buzzG){ let cnt=0;
   if(M&&S.screen==='match')for(const u of M.units)if(u.cls==='drone'&&unitVisible(u))cnt++;
   const tgt=S.paused||S.over?0:Math.min(.05,cnt*.012);
-  AU.buzzG.gain.value+= (tgt-AU.buzzG.gain.value)*.1; }
+  AU.buzzG.gain.value+=(tgt-AU.buzzG.gain.value)*.1; }
  render(now);
 }
 window.addEventListener('resize',fit);
