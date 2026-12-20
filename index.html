@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GarrysMarket — Сервер «Саратов» | Магазин игровых товаров</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">🛒</span>
+      <span>Garrys<span class="accent">Market</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#catalog" class="nav-link active" data-nav="catalog">Каталог</a>
+      <a href="#privileges" class="nav-link" data-nav="privileges">Привилегии</a>
+      <a href="#cases" class="nav-link" data-nav="cases">Кейсы</a>
+      <a href="#help" class="nav-link" data-nav="help">Помощь</a>
+    </nav>
+    <div class="server-badge" title="Текущий сервер проекта">
+      <span class="dot"></span> Сервер: <b>Саратов</b>
+      <span class="online" id="onlineCount">147/200</span>
+    </div>
+    <button class="btn btn-cart" id="cartBtn">
+      Корзина <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Магазин сервера <span class="accent">«Саратов»</span></h1>
+      <p>Привилегии, кейсы, внутриигровая валюта и разблокировки для Garry's Mod.
+         Мгновенная выдача после оплаты на RP-сервере «Саратов».</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Открыть каталог</a>
+        <a href="#help" class="btn btn-ghost">Как это работает?</a>
+      </div>
+      <ul class="hero-facts">
+        <li>⚡ Выдача до 60 секунд</li>
+        <li>🔒 Безопасная оплата</li>
+        <li>💬 Поддержка 24/7 в Discord</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <div class="hero-server">
+        <div class="hs-head">
+          <span class="dot"></span> GM | SARATOV RP
+        </div>
+        <div class="hs-map">🗺️ Карта: rp_saratov_v3</div>
+        <div class="hs-bar"><div class="hs-fill" style="width:73%"></div></div>
+        <div class="hs-slots">Слоты: 147 / 200</div>
+        <div class="hs-stats">
+          <div><b>12</b> лет на рынке</div>
+          <div><b>4.8★</b> рейтинг</div>
+          <div><b>35K</b> игроков</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="catalog">
+
+  <div class="toolbar">
+    <input type="text" id="searchInput" class="search" placeholder="Поиск по товарам…">
+    <div class="chips" id="categoryChips">
+      <button class="chip active" data-cat="all">Все</button>
+      <button class="chip" data-cat="privileges">Привилегии</button>
+      <button class="chip" data-cat="currency">Валюта</button>
+      <button class="chip" data-cat="cases">Кейсы</button>
+      <button class="chip" data-cat="slots">Доп. слоты</button>
+      <button class="chip" data-cat="unlock">Разблокировки</button>
+    </div>
+    <select id="sortSelect" class="sort">
+      <option value="default">Сортировка: популярные</option>
+      <option value="cheap">Сначала дешевле</option>
+      <option value="expensive">Сначала дороже</option>
+    </select>
+  </div>
+
+  <section class="block" id="privileges">
+    <h2 class="block-title">👑 Привилегии</h2>
+    <div class="grid" id="grid-privileges"></div>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">💰 Внутриигровая валюта</h2>
+    <div class="grid" id="grid-currency"></div>
+  </section>
+
+  <section class="block" id="cases">
+    <h2 class="block-title">📦 Кейсы</h2>
+    <div class="grid" id="grid-cases"></div>
+  </section>
+
+  <section class="block">
+    <h2 class="block-title">➕ Разное</h2>
+    <div class="grid" id="grid-misc"></div>
+  </section>
+
+  <div class="empty hidden" id="emptyMsg">😕 Ничего не найдено. Попробуйте изменить запрос.</div>
+
+  <section class="help" id="help">
+    <h2 class="block-title">❓ Как купить и получить товар</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><h4>Выберите товар</h4><p>Добавьте нужные позиции в корзину из каталога выше.</p></div>
+      <div class="step"><span>2</span><h4>Укажите Steam ID</h4><p>Введите SteamID64 вашего аккаунта — на него придут товары.</p></div>
+      <div class="step"><span>3</span><h4>Оплатите</h4><p>Карта, СБП или ЮMoney. Оплата защищена.</p></div>
+      <div class="step"><span>4</span><h4>Играйте</h4><p>Товар выдаётся автоматически в течение минуты после оплаты.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© 2026 GarrysMarket · Неофициальный магазин сервера «Саратов»</div>
+    <div class="footer-links">
+      <a href="#">Discord</a><a href="#">Правила</a><a href="#">Возврат</a><a href="#">Контакты</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Корзина -->
+<div class="overlay hidden" id="overlay"></div>
+<aside class="cart-panel" id="cartPanel">
+  <div class="cart-head">
+    <h3>🛒 Корзина · Саратов</h3>
+    <button class="close-btn" id="cartClose">✕</button>
+  </div>
+  <div class="cart-body" id="cartBody">
+    <div class="cart-empty">Корзина пуста — добавьте товары из каталога 😉</div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-total-row">
+      <span>Итого:</span><b id="cartTotal">0 ₽</b>
+    </div>
+    <label class="steam-label">SteamID64 получателя
+      <input type="text" id="steamId" placeholder="765611980XXXXXXXX" />
+    </label>
+    <button class="btn btn-primary btn-block" id="checkoutBtn">Оформить заказ</button>
+    <div class="pay-methods">💳 Карта · 🟦 СБП · 🟨 ЮMoney</div>
+  </div>
+</aside>
+
+<!-- Модалка успеха -->
+<div class="modal hidden" id="successModal">
+  <div class="modal-box">
+    <div class="modal-emoji">🎉</div>
+    <h3>Заказ оформлен!</h3>
+    <p id="successText"></p>
+    <button class="btn btn-primary" id="successClose">Отлично</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
