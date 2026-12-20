@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DayZ Саратов — Магазин игровых товаров</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">☢️</span>
+      <span>DayZ<span class="accent">Саратов</span></span>
+    </a>
+    <nav class="nav">
+      <a href="#catalog" class="nav-link active">Каталог</a>
+      <a href="#kits" class="nav-link">Наборы</a>
+      <a href="#help" class="nav-link">Помощь</a>
+    </nav>
+    <div class="server-badge" title="Сервер DayZ: Chernarus Plus">
+      <span class="dot"></span> <b>Саратов</b>
+      <span class="online" id="onlineCount">—/60</span>
+    </div>
+    <button class="btn btn-cart" id="cartBtn">
+      Корзина <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Магазин сервера <span class="accent">«Саратов»</span></h1>
+      <p>Наборы выживальщика, оружие, транспорт и валюта для DayZ.
+         Черноруссия, хардкор-PvP, лут-реплей на чистом ванильном клиенте.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn btn-primary">Открыть каталог</a>
+        <a href="#help" class="btn btn-ghost">Как это работает?</a>
+      </div>
+      <ul class="hero-facts">
+        <li>⚡ Выдача в игру до 2 минут</li>
+        <li>🖥️ Подключение: 91.211.111.14:2302</li>
+        <li>💬 Поддержка в Discord 24/7</li>
+      </ul>
+    </div>
+    <div class="hero-card">
+      <div class="hero-server">
+        <div class="hero-server-title">
+          <span class="dot big"></span>
+          DayZ | SARATOV PVP
+        </div>
+        <div class="server-stat"><span>Карта</span><b>Chernarus Plus</b></div>
+        <div class="server-stat"><span>Режим</span><b>PvP / Хардкор</b></div>
+        <div class="server-stat"><span>Вайпы</span><b>каждые 2 недели</b></div>
+        <div class="server-stat"><span>Трети</span><b>нет (общий спавн)</b></div>
+        <div class="slots">
+          <div class="slots-bar"><i id="slotsFill"></i></div>
+          <div class="slots-label"><span id="slotsText">— / 60 слотов</span></div>
+        </div>
+        <div class="rating">★ 4.8 · 312 отзывов игроков</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="catalog">
+  <div class="toolbar">
+    <input type="search" id="searchInput" placeholder="Поиск: М4, набор, УАЗ, консервы…" autocomplete="off">
+    <div class="chips" id="categoryChips"></div>
+    <select id="sortSelect">
+      <option value="default">Сортировка</option>
+      <option value="asc">Сначала дешёвые</option>
+      <option value="desc">Сначала дорогие</option>
+    </select>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+  <p class="empty hidden" id="emptyMsg">Ничего не найдено. Попробуйте другой запрос.</p>
+</main>
+
+<section class="howto container" id="help">
+  <h2>Как купить</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><p>Выберите товары и положите в корзину</p></div>
+    <div class="step"><b>2</b><p>Укажите свой SteamID64 (в игре: чат-команда <code>/stats</code>)</p></div>
+    <div class="step"><b>3</b><p>Оплатите удобным способом</p></div>
+    <div class="step"><b>4</b><p>Зайдите на сервер — заказ придёт на ящик связи или в стартовый набор</p></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© 2026 DayZ «Саратов». Неофициальный магазин проекта.</div>
+    <div class="footer-links">
+      <a href="#">Правила</a><a href="#">Оферта</a><a href="#">Discord</a>
+    </div>
+  </div>
+  <div class="container disclaimer">
+    Проект не связан с Bohemia Interactive. Покупки — пожертвование на развитие сервера.
+  </div>
+</footer>
+
+<!-- Корзина -->
+<aside class="cart-panel" id="cartPanel" aria-hidden="true">
+  <div class="cart-head">
+    <h3>Корзина</h3>
+    <button class="icon-btn" id="cartClose">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total">Итого: <b id="cartTotal">0 ₽</b></div>
+    <button class="btn btn-primary full" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+<div class="overlay" id="overlay"></div>
+
+<!-- Модалка оформления -->
+<div class="modal" id="orderModal" aria-hidden="true">
+  <div class="modal-box">
+    <h3 id="modalTitle">Оформление заказа</h3>
+    <div id="modalBody">
+      <label class="field">
+        <span>SteamID64 *</span>
+        <input id="steamIdInput" placeholder="765611980XXXXXXXX" maxlength="17" inputmode="numeric">
+        <small id="steamHint">Найти: профиль Steam → адрес содержит ID, или команда /stats на сервере</small>
+      </label>
+      <label class="field">
+        <span>Ник персонажа (необязательно)</span>
+        <input id="nickInput" placeholder="Ivan Petrov">
+      </label>
+      <label class="field">
+        <span>E-mail для чека</span>
+        <input id="emailInput" type="email" placeholder="you@mail.ru">
+      </label>
+      <div class="pay-methods" id="payMethods">
+        <label class="pay"><input type="radio" name="pay" value="card" checked> 💳 Карта</label>
+        <label class="pay"><input type="radio" name="pay" value="sbp"> ⚡ СБП</label>
+        <label class="pay"><input type="radio" name="pay" value="crypto"> ₿ Крипта</label>
+      </div>
+      <p class="err hidden" id="formError"></p>
+      <button class="btn btn-primary full" id="paySubmit">Оплатить <span id="paySum"></span></button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
